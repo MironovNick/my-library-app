@@ -1,0 +1,8 @@
+
+# Addictions
+node_modules/
+
+# System files & logs
+.DS_Store
+Thumbs.db
+npm-debug.log*
