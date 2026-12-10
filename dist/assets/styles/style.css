@@ -54,17 +54,6 @@
     filter: invert(1);
 }
 
-/*#search-input {
-    flex: 1;
-    border: none;
-    background: transparent;
-    padding: 10px 15px;
-    font-size: 1rem;
-    color: var(--text-main);
-    outline: none;
-}*/
-
-
 [data-theme="dark"] #search-input {
     color: var(--text-muted);
 }
@@ -79,6 +68,7 @@
     flex: 1;
     display: flex;
     align-items: center;
+    width: 100%;
 }
 
 .search-icon-inside {
@@ -86,9 +76,9 @@
     left: 15px;
     width: 18px;
     height: 18px;
-    opacity: 0.5;
     pointer-events: none;
     transition: opacity 0.2s ease;
+    z-index: 2;
 }
 
 .search-input-wrapper:focus-within .search-icon-inside {
@@ -173,7 +163,7 @@ body {
     flex: 1;
     border: none;
     background: transparent;
-    padding: 10px 15px;
+    padding: 10px 15px 10px 45px;
     font-size: 1rem;
     color: var(--bg-card);
     outline: none;
@@ -184,8 +174,8 @@ body {
 }
 
 .btn-search {
-    background-color: #CCCCCC; /* Новый фон */
-    color: var(--text-main);   /* Темный текст для контраста */
+    background-color: #CCCCCC;
+    color: var(--text-main);
     border: none;
     padding: 10px 24px;
     border-radius: 6px;
@@ -197,15 +187,15 @@ body {
     gap: 8px;
 }
 
-/* Эффект при наведении в светлой теме */
+
 .btn-search:hover {
-    background-color: #b3b3b3; /* Чуть темнее при наведении */
+    background-color: #b3b3b3;
 }
 
-/* === ОСТАВЛЯЕМ ЗЕЛЕНУЮ КНОПКУ В ТЕМНОЙ ТЕМЕ === */
+
 [data-theme="dark"] .btn-search {
-    background-color: var(--accent); /* Возвращаем зеленый цвет */
-    color: #e0e0e0; /* Светлый текст, как было */
+    background-color: var(--accent);
+    color: #e0e0e0;
 }
 
 [data-theme="dark"] .btn-search:hover {
@@ -444,10 +434,15 @@ input:checked + .slider:before {
     .content-wrapper {
         flex-direction: column;
     }
+
     .favorites-sidebar {
         width: 100%;
         position: static;
         max-height: none;
+    }
+
+    .search-icon-inside {
+        display: none;
     }
 }
 
@@ -476,5 +471,13 @@ input:checked + .slider:before {
     }
     .btn-search {
         justify-content: center;
+    }
+
+    .search-icon-inside {
+        display: none;
+    }
+
+    #search-input {
+        padding-left: 15px;
     }
 }

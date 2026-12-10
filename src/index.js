@@ -33,12 +33,6 @@ themeToggle.addEventListener('change', () => {
 // Rendering
 const renderBooks = (books) => {
     booksGrid.innerHTML = '';
-    if (!books.length) {
-        errorMsg.textContent = 'Nothing found';
-        errorMsg.classList.remove('hidden');
-        return;
-    }
-    errorMsg.classList.add('hidden');
 
     const fragment = document.createDocumentFragment();
     books.forEach(book => {
@@ -82,11 +76,20 @@ const performSearch = async (query) => {
     }
 
     loader.classList.remove('hidden');
-    errorMsg.classList.add('hidden');
+    errorMsg.classList.add('hidden'); // Hide error before a new search
 
     try {
         const books = await searchBooks(query);
-        renderBooks(books);
+
+        // Check whether the books were found here, not in the render
+        if (books.length === 0) {
+            errorMsg.textContent = 'Nothing found';
+            errorMsg.classList.remove('hidden');
+            booksGrid.innerHTML = ''; // Cleaning
+        } else {
+            renderBooks(books); // Rendering books, if they exist
+        }
+
     } catch (err) {
         errorMsg.textContent = 'Network error. Please try again later';
         errorMsg.classList.remove('hidden');
